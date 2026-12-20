@@ -2,375 +2,200 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Error 404 (Not Found)!!</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404. That’s an error.</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    body {
+      background: #fff;
+      color: #202124;
+      font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
     }
 
-    body {
-      background: #ffffff;
-      color: #202124;
-      font-family: Arial, sans-serif;
-      padding: 40px 24px;
-    }
-
     .container {
       max-width: 680px;
-      margin: 0 auto;
+      margin: 150px auto;
+      padding: 0 20px;
     }
-
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: -0.5px;
-      margin-bottom: 18px;
-      color: #202124;
-    }
-
-    .brand span:nth-child(1) { color: #4285f4; }
-    .brand span:nth-child(2) { color: #ea4335; }
-    .brand span:nth-child(3) { color: #fbbc05; }
-    .brand span:nth-child(4) { color: #4285f4; }
-    .brand span:nth-child(5) { color: #34a853; }
-    .brand span:nth-child(6) { color: #ea4335; }
 
     h1 {
-      font-size: 16px;
+      font-size: 24px;
       font-weight: normal;
-      color: #202124;
-      margin-bottom: 10px;
-    }
-
-    h1 b {
-      font-weight: bold;
+      margin-bottom: 20px;
     }
 
     p {
       font-size: 14px;
       line-height: 1.5;
-      color: #5f6368;
-      margin-bottom: 12px;
     }
 
     .code-row {
       display: flex;
-      gap: 6px;
-      align-items: center;
-      max-width: 300px;
-      margin-top: 32px;
+      gap: 8px;
+      margin-top: 20px;
     }
 
     input {
+      padding: 10px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
       flex: 1;
       min-width: 0;
-      font-size: 11px;
-      padding: 4px 7px;
-      border: 1px solid #dadce0;
-      border-radius: 2px;
-      color: #202124;
-      background: #ffffff;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #4285f4;
     }
 
     button {
-      font-size: 11px;
-      padding: 4px 10px;
-      border: 1px solid #dadce0;
-      border-radius: 2px;
-      background: #f8f9fa;
-      color: #3c4043;
+      background: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 18px;
       cursor: pointer;
     }
 
     button:hover {
-      background: #f1f3f4;
-      border-color: #c6c6c6;
+      background: #3367d6;
     }
 
-    #secret {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 12px;
-      border: 1px solid #dadce0;
-      background: #f8f9fa;
-      font-size: 13px;
-      color: #202124;
-    }
-
-    #full-page {
-      display: none;
-    }
-
-    #password-section {
-      display: none;
-      margin-top: 30px;
-    }
-
-    .password-item {
-      margin-top: 16px;
-    }
-
-    .password-item p {
-      margin-bottom: 5px;
-    }
-
-    #status {
-      margin-top: 12px;
-      font-size: 12px;
-    }
-
+    #secret,
+    #full-page,
     #final-content {
       display: none;
-      margin-top: 24px;
-      padding: 14px;
-      border: 1px solid #dadce0;
-      background: #f8f9fa;
-      color: #202124;
-      font-size: 13px;
-      line-height: 1.5;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .password-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
 
-    <!-- СТРАНИЦА 404 -->
+  <!-- Исходная страница 404 -->
+  <div class="container" id="error-page">
+    <h1>404. That’s an error.</h1>
 
-    <div id="error-page">
+    <p>
+      The requested URL was not found on this server.
+    </p>
 
-      <div class="brand">
-        <span>G</span><span>o</span><span>o</span>
-        <span>g</span><span>l</span><span>e</span>
-      </div>
+    <p>
+      https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing
+    </p>
 
-      <h1><b>404.</b> <ins>That’s an error.</ins></h1>
+    <div class="code-row">
+      <input id="first-input" placeholder="Код">
+      <button onclick="checkFirst()">ок</button>
+    </div>
 
+    <div id="secret" class="section">
       <p>
-        The requested URL was not found on this server.
-        Go on the link:
-        <ins>
-          <a href="https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing">
-            https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing
-          </a>
-        </ins>
-      </p>
-
-      <form class="code-row" id="first-form">
-        <input type="text" id="first-input" spellcheck="false" />
-        <button type="submit">ок</button>
-      </form>
-
-      <div id="secret">
         Доступ открыт. Код: kotinoppat371
         <b> fkhfn wkh jlwkxe exqnhuwjcjr </b>
-      </div>
-
-    </div>
-
-    <!-- ПОЛНАЯ ВЕРСИЯ САЙТА -->
-
-    <div id="full-page">
-
-      <div class="brand">
-        <span>G</span><span>o</span><span>o</span>
-        <span>g</span><span>l</span><span>e</span>
-      </div>
-
-      <h1><b>Archive.</b> Access restored.</h1>
-
-      <p>
-        Полная версия сайта восстановлена.
-        Для получения доступа к архиву подтвердите все коды.
       </p>
 
-      <!-- ЧЕТЫРЕ ПАРОЛЯ -->
-
-      <div id="password-section">
-
-        <form id="all-passwords">
-
-          <div class="password-item">
-            <p>Пароль 1:</p>
-            <div class="code-row">
-              <input type="text" id="password1" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="password-item">
-            <p>Пароль 2:</p>
-            <div class="code-row">
-              <input type="text" id="password2" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="password-item">
-            <p>Пароль 3:</p>
-            <div class="code-row">
-              <input type="text" id="password3" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="password-item">
-            <p>Пароль 4:</p>
-            <div class="code-row">
-              <input type="text" id="password4" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="code-row">
-            <button type="submit">Подтвердить</button>
-          </div>
-
-        </form>
-
-        <div id="status"></div>
-
+      <div class="code-row">
+        <input id="second-input" placeholder="Access code">
+        <button onclick="checkSecond()">ок</button>
       </div>
+    </div>
+  </div>
 
-      <!-- ФИНАЛЬНЫЙ РАЗДЕЛ -->
+  <!-- Полная версия сайта -->
+  <div class="container" id="full-page">
+    <h1>Доступ открыт.</h1>
 
-      <div id="final-content">
-        <h1><b>ACCESS GRANTED.</b></h1>
+    <p>Введите все найденные коды.</p>
 
-        <p>
-          Все четыре кода подтверждены.
-          Архив успешно восстановлен.
-        </p>
-
-        <p>
-          Добро пожаловать в архив.
-        </p>
-
-        <!--
-          ЗДЕСЬ БУДЕТ ФИНАЛЬНОЕ СОДЕРЖИМОЕ САЙТА
-        -->
-
-      </div>
-
+    <div class="password-list">
+      <input class="final-password" placeholder="Код 1">
+      <input class="final-password" placeholder="Код 2">
+      <input class="final-password" placeholder="Код 3">
+      <input class="final-password" placeholder="Код 4">
+      <input class="final-password" placeholder="Код 5">
     </div>
 
+    <div class="code-row">
+      <button onclick="checkFinal()">ок</button>
+    </div>
+
+    <p id="wrong-password" style="display:none;">
+      Неверные коды.
+    </p>
+
+    <div id="final-content" class="section">
+      <h1>Поздравляем.</h1>
+      <p>Вы нашли всё.</p>
+
+      <!-- СЮДА ДОБАВИШЬ ФИНАЛЬНЫЙ КОНТЕНТ -->
+    </div>
   </div>
 
   <script>
-    // ПАРОЛИ
+    const FIRST_PASSWORD = "Sla305bun";
+    const SECOND_PASSWORD = "shadod309";
 
-    const PASSWORD_FIRST = "Sla305bun";
-    const PASSWORD_FULL = "shadod309";
-
-    const PASSWORDS = [
+    const FINAL_PASSWORDS = [
       "Sla305bun",
       "starwopol304",
       "vdlad308",
-      "shadod309"
+      "shadod309",
+      "kotinoppat371"
     ];
 
-    // ЭЛЕМЕНТЫ
+    function checkFirst() {
+      const input = document
+        .getElementById("first-input")
+        .value.trim();
 
-    const firstForm = document.getElementById("first-form");
-    const firstInput = document.getElementById("first-input");
-
-    const secret = document.getElementById("secret");
-    const errorPage = document.getElementById("error-page");
-    const fullPage = document.getElementById("full-page");
-
-    const passwordSection = document.getElementById("password-section");
-    const allPasswords = document.getElementById("all-passwords");
-
-    const status = document.getElementById("status");
-    const finalContent = document.getElementById("final-content");
-
-    // ПЕРВЫЙ ЭТАП: ПОДСКАЗКА 404
-
-    firstForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const value = firstInput.value.trim();
-
-      if (value === PASSWORD_FIRST) {
-        secret.style.display = "block";
+      if (input === FIRST_PASSWORD) {
+        document.getElementById("secret").style.display = "block";
       } else {
-        secret.style.display = "none";
-        firstInput.value = "";
+        alert("Неверный код.");
       }
-    });
+    }
 
-    // ВТОРОЙ ЭТАП: ПОЛНАЯ ВЕРСИЯ
+    function checkSecond() {
+      const input = document
+        .getElementById("second-input")
+        .value.trim();
 
-    secret.addEventListener("click", function(e) {
-      if (e.target.closest("a")) return;
-    });
-
-    const fullAccessForm = document.createElement("form");
-    fullAccessForm.className = "code-row";
-    fullAccessForm.style.marginTop = "18px";
-
-    const fullAccessInput = document.createElement("input");
-    fullAccessInput.type = "text";
-    fullAccessInput.placeholder = "Access code";
-    fullAccessInput.autocomplete = "off";
-
-    const fullAccessButton = document.createElement("button");
-    fullAccessButton.type = "submit";
-    fullAccessButton.textContent = "ок";
-
-    fullAccessForm.appendChild(fullAccessInput);
-    fullAccessForm.appendChild(fullAccessButton);
-
-    secret.appendChild(fullAccessForm);
-
-    fullAccessForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      if (fullAccessInput.value.trim() === PASSWORD_FULL) {
-        errorPage.style.display = "none";
-        fullPage.style.display = "block";
-        passwordSection.style.display = "block";
+      if (input === SECOND_PASSWORD) {
+        document.getElementById("error-page").style.display = "none";
+        document.getElementById("full-page").style.display = "block";
       } else {
-        fullAccessInput.value = "";
+        alert("Неверный код.");
       }
-    });
+    }
 
-    // ТРЕТИЙ ЭТАП: ВСЕ ЧЕТЫРЕ ПАРОЛЯ
-
-    allPasswords.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const entered = [
-        document.getElementById("password1").value.trim(),
-        document.getElementById("password2").value.trim(),
-        document.getElementById("password3").value.trim(),
-        document.getElementById("password4").value.trim()
-      ];
+    function checkFinal() {
+      const inputs = Array.from(
+        document.querySelectorAll(".final-password")
+      ).map(input => input.value.trim());
 
       const correct =
-        PASSWORDS.every(password => entered.includes(password)) &&
-        new Set(entered).size === 4;
+        inputs.length === FINAL_PASSWORDS.length &&
+        new Set(inputs).size === FINAL_PASSWORDS.length &&
+        FINAL_PASSWORDS.every(password => inputs.includes(password));
 
       if (correct) {
-        status.textContent = "Все коды подтверждены.";
-        status.style.color = "#34a853";
-
-        finalContent.style.display = "block";
-
+        document.getElementById("final-content").style.display = "block";
+        document.getElementById("wrong-password").style.display = "none";
       } else {
-        status.textContent = "Ошибка. Проверьте введённые коды.";
-        status.style.color = "#ea4335";
-
-        finalContent.style.display = "none";
+        document.getElementById("wrong-password").style.display = "block";
       }
-    });
-
+    }
   </script>
+
 </body>
 </html>
