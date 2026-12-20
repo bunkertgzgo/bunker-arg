@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Error 404 (Not Found)!!</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -104,45 +106,271 @@
       font-size: 13px;
       color: #202124;
     }
+
+    #full-page {
+      display: none;
+    }
+
+    #password-section {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .password-item {
+      margin-top: 16px;
+    }
+
+    .password-item p {
+      margin-bottom: 5px;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    #final-content {
+      display: none;
+      margin-top: 24px;
+      padding: 14px;
+      border: 1px solid #dadce0;
+      background: #f8f9fa;
+      color: #202124;
+      font-size: 13px;
+      line-height: 1.5;
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <div class="brand">
-      <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+
+    <!-- СТРАНИЦА 404 -->
+
+    <div id="error-page">
+
+      <div class="brand">
+        <span>G</span><span>o</span><span>o</span>
+        <span>g</span><span>l</span><span>e</span>
+      </div>
+
+      <h1><b>404.</b> <ins>That’s an error.</ins></h1>
+
+      <p>
+        The requested URL was not found on this server.
+        Go on the link:
+        <ins>
+          <a href="https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing">
+            https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing
+          </a>
+        </ins>
+      </p>
+
+      <form class="code-row" id="first-form">
+        <input type="text" id="first-input" spellcheck="false" />
+        <button type="submit">ок</button>
+      </form>
+
+      <div id="secret">
+        Доступ открыт. Код: kotinoppat371
+        <b> fkhfn wkh jlwkxe exqnhuwjcjr </b>
+      </div>
+
     </div>
 
-    <h1><b>404.</b> <ins>That’s an error.</ins></h1>
-    <p>The requested URL was not found on this server. Go on the link: <ins>https://drive.google.com/file/d/1Q4pLUAMqe7uHSROpJb68VZh40gAcTlbj/view?usp=sharing</ins></p>
+    <!-- ПОЛНАЯ ВЕРСИЯ САЙТА -->
 
-    <form class="code-row" id="f" autocomplete="off">
-      <input type="text" id="inp" spellcheck="false" />
-      <button type="submit">ок</button>
-    </form>
+    <div id="full-page">
 
-    <div id="secret">
-      Доступ открыт. Код: kotinoppat371 <b> fkhfn wkh jlwkxe exqnhuwjcjr </b>
+      <div class="brand">
+        <span>G</span><span>o</span><span>o</span>
+        <span>g</span><span>l</span><span>e</span>
+      </div>
+
+      <h1><b>Archive.</b> Access restored.</h1>
+
+      <p>
+        Полная версия сайта восстановлена.
+        Для получения доступа к архиву подтвердите все коды.
+      </p>
+
+      <!-- ЧЕТЫРЕ ПАРОЛЯ -->
+
+      <div id="password-section">
+
+        <form id="all-passwords">
+
+          <div class="password-item">
+            <p>Пароль 1:</p>
+            <div class="code-row">
+              <input type="text" id="password1" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="password-item">
+            <p>Пароль 2:</p>
+            <div class="code-row">
+              <input type="text" id="password2" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="password-item">
+            <p>Пароль 3:</p>
+            <div class="code-row">
+              <input type="text" id="password3" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="password-item">
+            <p>Пароль 4:</p>
+            <div class="code-row">
+              <input type="text" id="password4" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="code-row">
+            <button type="submit">Подтвердить</button>
+          </div>
+
+        </form>
+
+        <div id="status"></div>
+
+      </div>
+
+      <!-- ФИНАЛЬНЫЙ РАЗДЕЛ -->
+
+      <div id="final-content">
+        <h1><b>ACCESS GRANTED.</b></h1>
+
+        <p>
+          Все четыре кода подтверждены.
+          Архив успешно восстановлен.
+        </p>
+
+        <p>
+          Добро пожаловать в архив.
+        </p>
+
+        <!--
+          ЗДЕСЬ БУДЕТ ФИНАЛЬНОЕ СОДЕРЖИМОЕ САЙТА
+        -->
+
+      </div>
+
     </div>
+
   </div>
 
   <script>
-    const SECRET_CODE = "Sla305bun";
+    // ПАРОЛИ
 
-    const f = document.getElementById("f");
-    const inp = document.getElementById("inp");
+    const PASSWORD_FIRST = "Sla305bun";
+    const PASSWORD_FULL = "shadod309";
+
+    const PASSWORDS = [
+      "Sla305bun",
+      "starwopol304",
+      "vdlad308",
+      "shadod309"
+    ];
+
+    // ЭЛЕМЕНТЫ
+
+    const firstForm = document.getElementById("first-form");
+    const firstInput = document.getElementById("first-input");
+
     const secret = document.getElementById("secret");
+    const errorPage = document.getElementById("error-page");
+    const fullPage = document.getElementById("full-page");
 
-    f.addEventListener("submit", function (e) {
+    const passwordSection = document.getElementById("password-section");
+    const allPasswords = document.getElementById("all-passwords");
+
+    const status = document.getElementById("status");
+    const finalContent = document.getElementById("final-content");
+
+    // ПЕРВЫЙ ЭТАП: ПОДСКАЗКА 404
+
+    firstForm.addEventListener("submit", function(e) {
       e.preventDefault();
-      const val = inp.value.trim();
 
-      if (val === SECRET_CODE) {
+      const value = firstInput.value.trim();
+
+      if (value === PASSWORD_FIRST) {
         secret.style.display = "block";
       } else {
         secret.style.display = "none";
-        inp.value = "";
+        firstInput.value = "";
       }
     });
+
+    // ВТОРОЙ ЭТАП: ПОЛНАЯ ВЕРСИЯ
+
+    secret.addEventListener("click", function(e) {
+      if (e.target.closest("a")) return;
+    });
+
+    const fullAccessForm = document.createElement("form");
+    fullAccessForm.className = "code-row";
+    fullAccessForm.style.marginTop = "18px";
+
+    const fullAccessInput = document.createElement("input");
+    fullAccessInput.type = "text";
+    fullAccessInput.placeholder = "Access code";
+    fullAccessInput.autocomplete = "off";
+
+    const fullAccessButton = document.createElement("button");
+    fullAccessButton.type = "submit";
+    fullAccessButton.textContent = "ок";
+
+    fullAccessForm.appendChild(fullAccessInput);
+    fullAccessForm.appendChild(fullAccessButton);
+
+    secret.appendChild(fullAccessForm);
+
+    fullAccessForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (fullAccessInput.value.trim() === PASSWORD_FULL) {
+        errorPage.style.display = "none";
+        fullPage.style.display = "block";
+        passwordSection.style.display = "block";
+      } else {
+        fullAccessInput.value = "";
+      }
+    });
+
+    // ТРЕТИЙ ЭТАП: ВСЕ ЧЕТЫРЕ ПАРОЛЯ
+
+    allPasswords.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const entered = [
+        document.getElementById("password1").value.trim(),
+        document.getElementById("password2").value.trim(),
+        document.getElementById("password3").value.trim(),
+        document.getElementById("password4").value.trim()
+      ];
+
+      const correct =
+        PASSWORDS.every(password => entered.includes(password)) &&
+        new Set(entered).size === 4;
+
+      if (correct) {
+        status.textContent = "Все коды подтверждены.";
+        status.style.color = "#34a853";
+
+        finalContent.style.display = "block";
+
+      } else {
+        status.textContent = "Ошибка. Проверьте введённые коды.";
+        status.style.color = "#ea4335";
+
+        finalContent.style.display = "none";
+      }
+    });
+
   </script>
 </body>
 </html>
