@@ -66,22 +66,32 @@
       display: none;
     }
 
-    .section {
-      margin-top: 25px;
-    }
-
     .password-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
       margin-top: 20px;
+      max-width: 260px;
+    }
+
+    .password-list input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #hint {
+      position: fixed;
+      right: 8px;
+      bottom: 8px;
+      font-size: 7px;
+      color: #eeeeee;
+      user-select: none;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Исходная страница 404 -->
   <div class="container" id="error-page">
     <h1>404. That’s an error.</h1>
 
@@ -98,7 +108,7 @@
       <button onclick="checkFirst()">ок</button>
     </div>
 
-    <div id="secret" class="section">
+    <div id="secret">
       <p>
         Доступ открыт. Код: kotinoppat371
         <b> fkhfn wkh jlwkxe exqnhuwjcjr </b>
@@ -111,34 +121,45 @@
     </div>
   </div>
 
-  <!-- Полная версия сайта -->
   <div class="container" id="full-page">
-    <h1>Доступ открыт.</h1>
+    <h1>Архив. Доступ восстановлен.</h1>
 
-    <p>Введите все найденные коды.</p>
+    <p>
+      Полная версия сайта восстановлена.
+      Для получения доступа к архиву подтвердите все коды.
+    </p>
 
     <div class="password-list">
-      <input class="final-password" placeholder="Код 1">
-      <input class="final-password" placeholder="Код 2">
-      <input class="final-password" placeholder="Код 3">
-      <input class="final-password" placeholder="Код 4">
-      <input class="final-password" placeholder="Код 5">
+      <p>Пароль 1:</p>
+      <input class="final-password" placeholder="">
+
+      <p>Пароль 2:</p>
+      <input class="final-password" placeholder="">
+
+      <p>Пароль 3:</p>
+      <input class="final-password" placeholder="">
+
+      <p>Пароль 4:</p>
+      <input class="final-password" placeholder="">
+
+      <p>Пароль 5:</p>
+      <input class="final-password" placeholder="">
     </div>
 
     <div class="code-row">
-      <button onclick="checkFinal()">ок</button>
+      <button onclick="checkFinal()">Подтвердить</button>
     </div>
 
-    <p id="wrong-password" style="display:none;">
-      Неверные коды.
+    <p id="wrong-password" style="display:none; color:red;">
+      Ошибка. Проверьте введенные коды.
     </p>
 
-    <div id="final-content" class="section">
-      <h1>Поздравляем.</h1>
-      <p>Вы нашли всё.</p>
-
-      <!-- СЮДА ДОБАВИШЬ ФИНАЛЬНЫЙ КОНТЕНТ -->
+    <div id="final-content">
+      <h1>Доступ получен.</h1>
+      <p>Поздравляем. Вы нашли все коды.</p>
     </div>
+
+    <div id="hint">vdlad308</div>
   </div>
 
   <script>
@@ -154,9 +175,7 @@
     ];
 
     function checkFirst() {
-      const input = document
-        .getElementById("first-input")
-        .value.trim();
+      const input = document.getElementById("first-input").value.trim();
 
       if (input === FIRST_PASSWORD) {
         document.getElementById("secret").style.display = "block";
@@ -166,9 +185,7 @@
     }
 
     function checkSecond() {
-      const input = document
-        .getElementById("second-input")
-        .value.trim();
+      const input = document.getElementById("second-input").value.trim();
 
       if (input === SECOND_PASSWORD) {
         document.getElementById("error-page").style.display = "none";
@@ -184,8 +201,8 @@
       ).map(input => input.value.trim());
 
       const correct =
-        inputs.length === FINAL_PASSWORDS.length &&
-        new Set(inputs).size === FINAL_PASSWORDS.length &&
+        inputs.length === 5 &&
+        new Set(inputs).size === 5 &&
         FINAL_PASSWORDS.every(password => inputs.includes(password));
 
       if (correct) {
